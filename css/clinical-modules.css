@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Enesthesia ICU Suite v3.0 — Clinical Expansion Modules Stylesheet
+   Enesthesia Clinical Simulation Suite v5.1 — Clinical Modules Stylesheet
    (Monitor Profiles, Anaesthesia/Maternity Strips, 12-Lead ECG, CTG,
     Defib/AED, EPR & NEWS2, MAR & Fluid Balance, Investigations, Builder, Stats)
    ========================================================================== */
@@ -213,8 +213,8 @@
 .sp-kv .c-fhr { color: #f472b6; }
 
 /* Large Clinical Suite Modals */
-.modal-card.modal-xl { max-width: 980px; width: 96vw; max-height: 92vh; display: flex; flex-direction: column; }
-.modal-card.modal-lg { max-width: 780px; width: 95vw; max-height: 90vh; display: flex; flex-direction: column; }
+.modal-card.modal-xl { max-width: 980px; width: 96vw; max-height: calc(var(--app-h, 100dvh) - 20px); display: flex; flex-direction: column; }
+.modal-card.modal-lg { max-width: 780px; width: 95vw; max-height: calc(var(--app-h, 100dvh) - 20px); display: flex; flex-direction: column; }
 .modal-card.modal-xl .modal-body,
 .modal-card.modal-lg .modal-body {
   overflow-y: auto;
@@ -731,4 +731,17 @@ textarea.clinical-textarea:focus { border-color: var(--accent-hover); }
 }
 .scenario-btn.sc-abnormal {
   border-left: 3px solid #f59e0b;
+}
+/* Compact OT Gas Panel & Modal Adaptation on Short/Narrow Screens (v5.1) */
+@media (max-height: 780px) and (min-width: 1025px) {
+  .ot-gas-panel { padding: 4px 8px; gap: 4px; }
+  .ot-ag-btn { padding: 2px 6px; font-size: 10px; }
+  .ot-live-badges { font-size: 10px; gap: 5px; }
+  .ot-live-badges span { padding: 1px 5px; }
+}
+@media (max-width: 560px) {
+  .ot-gas-sliders { grid-template-columns: 1fr; gap: 4px; }
+  .ecg12-canvas-wrap canvas { height: 320px; }
+  .ctg-canvas-wrap canvas { height: 280px; }
+  .imgview-canvas-wrap canvas { height: 300px; }
 }

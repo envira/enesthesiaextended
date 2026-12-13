@@ -1,4 +1,4 @@
-# Enesthesia Clinical Simulation Suite (v5.0 Modular Edition)
+# Enesthesia Clinical Simulation Suite (v5.1 Modular Edition)
 
 A zero-build, static clinical simulation platform with **5 strictly separated specialty workspaces**, **50 normal & abnormal scenarios**, and authentic **GE Avance CS2** + **ICU** ventilation:
 

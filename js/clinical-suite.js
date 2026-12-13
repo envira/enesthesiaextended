@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Enesthesia Clinical Simulation Suite v4.0 — Profile-Aware Clinical Modules
+   Enesthesia Clinical Simulation Suite v5.1 — Profile-Aware Clinical Modules
    - Strict Profile Separation: Standard, ICU, Anaesthesia OT, Paediatric, Maternity
    - OT Anaesthesia Workstation Live Vaporizer & Gas Control Deck
    - Live 60 FPS Sweeping 12-Lead ECG (+ Freeze & PNG Export), Live CTG, Defib & AED

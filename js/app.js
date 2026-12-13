@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Enesthesia ICU Suite — Main UI Controller, Routing & Event Bindings
+   Enesthesia Clinical Simulation Suite v5.1 — Main UI Controller & Viewport Manager
    ========================================================================== */
 
 window.Enesthesia = window.Enesthesia || {};
@@ -113,6 +113,7 @@ window.Enesthesia = window.Enesthesia || {};
     if (E.TelemetryStats) E.TelemetryStats.recordSessionStart();
 
     $('lobby-view').classList.add('hidden');
+    syncViewportHeight();
     $('workspace-view').classList.remove('hidden');
     document.body.classList.add('workspace-active');
     isWorkspaceOpen = true;
@@ -332,6 +333,15 @@ window.Enesthesia = window.Enesthesia || {};
     });
   }
 
+  function syncViewportHeight() {
+    var vh = (window.visualViewport && window.visualViewport.height)
+      ? window.visualViewport.height
+      : window.innerHeight;
+    if (vh && vh > 200) {
+      document.documentElement.style.setProperty('--app-h', Math.floor(vh) + 'px');
+    }
+  }
+
   function applyPaneWidths() {
     var body = $('ws-body');
     if (!body) return;
@@ -340,7 +350,10 @@ window.Enesthesia = window.Enesthesia || {};
     body.style.setProperty('--split-mon', String(monPct));
     body.style.setProperty('--split-vent', String(ventPct));
     if (state.facultyWidthPx) {
-      body.style.setProperty('--fac-width', Math.round(state.facultyWidthPx) + 'px');
+      var vw = window.innerWidth || 1280;
+      var maxAllowedFac = vw <= 1360 ? Math.max(240, Math.floor(vw * 0.27)) : 460;
+      var clampedFac = Math.max(235, Math.min(maxAllowedFac, Math.round(state.facultyWidthPx)));
+      body.style.setProperty('--fac-width', clampedFac + 'px');
     }
     var rng = $('rng-split-width');
     if (rng) rng.value = String(monPct);
@@ -422,7 +435,7 @@ window.Enesthesia = window.Enesthesia || {};
       facHandle.addEventListener('pointermove', function (ev) {
         if (!drag || drag.type !== 'fac') return;
         var dx = ev.clientX - drag.startX;
-        var nw = Math.max(255, Math.min(480, Math.round(drag.startW - dx)));
+        var nw = Math.max(235, Math.min(460, Math.round(drag.startW - dx)));
         state.facultyWidthPx = nw;
         applyPaneWidths();
         scheduleCanvasResize();
@@ -1659,7 +1672,7 @@ window.Enesthesia = window.Enesthesia || {};
     });
     document.addEventListener('fullscreenchange', function () {
       $('btn-fullscreen').textContent = document.fullscreenElement ? 'Exit Full' : 'Fullscreen';
-      setTimeout(function () { E.WaveformManager.resizeAll(); }, 120);
+      setTimeout(function () { syncViewportHeight(); applyPaneWidths(); E.WaveformManager.resizeAll(); }, 120);
     });
 
     // Bedside Actions: Cycle NIBP, Zero IBP
@@ -1967,9 +1980,22 @@ window.Enesthesia = window.Enesthesia || {};
       copyText($('qr-share-url').value);
     });
 
-    window.addEventListener('resize', function () {
-      E.WaveformManager.resizeAll();
+    var vpResizeTimer = null;
+    function handleViewportChange() {
+      syncViewportHeight();
+      applyPaneWidths();
+      clearTimeout(vpResizeTimer);
+      vpResizeTimer = setTimeout(function () {
+        E.WaveformManager.resizeAll();
+      }, 60);
+    }
+    window.addEventListener('resize', handleViewportChange);
+    window.addEventListener('orientationchange', function () {
+      setTimeout(handleViewportChange, 150);
     });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', handleViewportChange);
+    }
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden && isWorkspaceOpen) {
         if (isFaculty) E.SyncManager.broadcastState(state, true);
@@ -2005,6 +2031,7 @@ window.Enesthesia = window.Enesthesia || {};
   };
 
   document.addEventListener('DOMContentLoaded', function () {
+    syncViewportHeight();
     if (E.createDefaultClinicalState) {
       state.clinical = E.createDefaultClinicalState(state.scenarioId);
     }

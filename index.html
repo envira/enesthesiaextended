@@ -2,30 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Enesthesia | ICU Monitor, Ventilator &amp; Pharmacology Simulator</title>
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <!-- Separated Stylesheets -->
-  <link rel="stylesheet" href="css/base.css?v=5.0" />
-  <link rel="stylesheet" href="css/lobby.css?v=5.0" />
-  <link rel="stylesheet" href="css/workspace.css?v=5.0" />
-  <link rel="stylesheet" href="css/clinical-modules.css?v=5.0" />
+  <link rel="stylesheet" href="css/base.css?v=5.1" />
+  <link rel="stylesheet" href="css/lobby.css?v=5.1" />
+  <link rel="stylesheet" href="css/workspace.css?v=5.1" />
+  <link rel="stylesheet" href="css/clinical-modules.css?v=5.1" />
 
   <!-- Optional CDN helpers for Wireless Sync & QR Code (app works offline too) -->
   <script defer src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 
   <!-- Separated Application Scripts (ordered for zero-build local & static cloud compatibility) -->
-  <script defer src="js/config.js?v=5.0"></script>
-  <script defer src="js/physiology.js?v=5.0"></script>
-  <script defer src="js/audio.js?v=5.0"></script>
-  <script defer src="js/waveforms.js?v=5.0"></script>
-  <script defer src="js/sync.js?v=5.0"></script>
-  <script defer src="js/telemetry-stats.js?v=5.0"></script>
-  <script defer src="js/clinical-suite.js?v=5.0"></script>
-  <script defer src="js/app.js?v=5.0"></script>
+  <script defer src="js/config.js?v=5.1"></script>
+  <script defer src="js/physiology.js?v=5.1"></script>
+  <script defer src="js/audio.js?v=5.1"></script>
+  <script defer src="js/waveforms.js?v=5.1"></script>
+  <script defer src="js/sync.js?v=5.1"></script>
+  <script defer src="js/telemetry-stats.js?v=5.1"></script>
+  <script defer src="js/clinical-suite.js?v=5.1"></script>
+  <script defer src="js/app.js?v=5.1"></script>
 </head>
 <body>
 
@@ -36,7 +36,7 @@
     <header class="lobby-header">
       <div class="brand-lockup">
         <div class="brand-mark" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 56" width="248" height="56" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 56" width="248" height="56" fill="none">
   <defs>
     <linearGradient id="en-wm-grad" x1="17" y1="32" x2="50" y2="32" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#22c55e" />
@@ -72,7 +72,7 @@
       <!-- Hero + Live Animated Preview -->
       <section class="lobby-hero">
         <div class="hero-copy">
-          <span class="pill-tag">CLINICAL SIMULATION PLATFORM · v5.0</span>
+          <span class="pill-tag">CLINICAL SIMULATION PLATFORM · v5.1</span>
           <h1>Clinical simulation.<br /><span class="accent-text">Bedside, ventilator &amp; drugs in sync.</span></h1>
           <p class="hero-desc">
             Run realistic multiparameter patient monitoring coupled live with an ICU mechanical ventilator,
@@ -198,7 +198,7 @@
 
     <footer class="lobby-footer">
       <span><strong>SIMULATION ONLY · NOT FOR CLINICAL USE.</strong> Waveforms, ventilator mechanics, and pharmacology models are educational approximations.</span>
-      <span>Enesthesia ICU Suite ·  Made with ❤️ by Envira Phani (Dr. N.V. Rao. Achalla, M.D). www.enviraphani.com</span>
+      <span>Enesthesia ICU Suite · Modular Static Edition</span>
     </footer>
   </div>
 
@@ -673,7 +673,7 @@
         <div class="faculty-header">
           <div>
             <div class="fh-title">Faculty Console</div>
-            <div class="fh-sub" id="faculty-scenario-name">Scenario: Normal Post-Op Lungs</div>
+            <div class="fh-sub" id="faculty-scenario-name">Scenario: Normal Post-Op ICU</div>
           </div>
           <div class="fh-actions">
             <button type="button" class="btn btn-xs btn-secondary" id="btn-popout-monitor" title="Open synced participant display in a new browser tab">Popout &#8599;</button>
